@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧠 AICE Psychology — Study Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --bio: #00c896;
+  --bio-dark: #007a5c;
+  --cog: #4f8ef7;
+  --cog-dark: #1a56cc;
+  --learn: #b45cf4;
+  --learn-dark: #7b2ec9;
+  --soc: #ff5c5c;
+  --soc-dark: #c42020;
+  --bg: #0d0d14;
+  --bg2: #13131f;
+  --bg3: #1a1a2e;
+  --surface: #1e1e30;
+  --surface2: #252538;
+  --border: rgba(255,255,255,0.08);
+  --text: #f0f0f8;
+  --muted: #8888aa;
+  --gold: #f5c842;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(79,142,247,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(180,92,244,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 60% 10%, rgba(0,200,150,0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(13,13,20,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--bio), var(--cog), var(--learn), var(--soc));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links { display: flex; gap: 0.3rem; }
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(245,200,66,0.3);
+  border-radius: 999px;
+  display: inline-block;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+.hero h1 .line1 { display: block; color: var(--text); }
+.hero h1 .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--bio) 0%, var(--cog) 33%, var(--learn) 66%, var(--soc) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+}
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+  margin-bottom: 3rem;
+}
+.hero-pill {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1.5px solid;
+  transition: all 0.2s;
+  cursor: default;
+}
+.hero-pill:hover { transform: translateY(-2px); }
+.hp-bio { border-color: var(--bio); color: var(--bio); }
+.hp-bio:hover { background: var(--bio); color: #000; }
+.hp-cog { border-color: var(--cog); color: var(--cog); }
+.hp-cog:hover { background: var(--cog); color: #000; }
+.hp-learn { border-color: var(--learn); color: var(--learn); }
+.hp-learn:hover { background: var(--learn); color: #000; }
+.hp-soc { border-color: var(--soc); color: var(--soc); }
+.hp-soc:hover { background: var(--soc); color: #000; }
+
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,255,255,0.15); }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem;
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  display: block;
+}
+.stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* ── SECTION ── */
+section { padding: 6rem 2rem; position: relative; z-index: 1; }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.section-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+.section-sub { color: var(--muted); font-size: 1rem; max-width: 520px; margin-bottom: 3rem; }
+
+/* ── APPROACH CARDS (BIG) ── */
+.approaches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 700px) { .approaches-grid { grid-template-columns: 1fr; } }
+
+.approach-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+.approach-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  transition: height 0.3s;
+}
+.approach-card:hover { transform: translateY(-4px); }
+.approach-card:hover::before { height: 6px; }
+
+.ac-bio::before { background: var(--bio); }
+.ac-bio:hover { border-color: var(--bio); box-shadow: 0 8px 40px rgba(0,200,150,0.12); }
+.ac-cog::before { background: var(--cog); }
+.ac-cog:hover { border-color: var(--cog); box-shadow: 0 8px 40px rgba(79,142,247,0.12); }
+.ac-learn::before { background: var(--learn); }
+.ac-learn:hover { border-color: var(--learn); box-shadow: 0 8px 40px rgba(180,92,244,0.12); }
+.ac-soc::before { background: var(--soc); }
+.ac-soc:hover { border-color: var(--soc); box-shadow: 0 8px 40px rgba(255,92,92,0.12); }
+
+.ac-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+.ac-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+.ac-bio .ac-title { color: var(--bio); }
+.ac-cog .ac-title { color: var(--cog); }
+.ac-learn .ac-title { color: var(--learn); }
+.ac-soc .ac-title { color: var(--soc); }
+
+.ac-tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.2rem; }
+.ac-studies { display: flex; flex-direction: column; gap: 0.4rem; }
+.ac-study {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 0.35rem 0.7rem;
+  background: var(--bg3);
+  border-radius: 8px;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.ac-study::before { content: '→'; font-size: 0.7rem; opacity: 0.5; }
+
+/* ── STUDIES SECTION ── */
+.studies-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border-radius: 16px; overflow: hidden; }
+.study-row {
+  background: var(--surface);
+  padding: 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.study-row:hover { background: var(--surface2); }
+.study-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+.study-info { min-width: 0; }
+.study-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.study-desc { font-size: 0.78rem; color: var(--muted); }
+.study-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-bio { background: rgba(0,200,150,0.15); color: var(--bio); }
+.badge-cog { background: rgba(79,142,247,0.15); color: var(--cog); }
+.badge-learn { background: rgba(180,92,244,0.15); color: var(--learn); }
+.badge-soc { background: rgba(255,92,92,0.15); color: var(--soc); }
+
+/* ── KEY CONCEPTS SECTION ── */
+#concepts { background: var(--bg2); }
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.concept-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.3rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.concept-card:hover { transform: translateY(-3px); }
+.concept-card.bio:hover { border-color: var(--bio); }
+.concept-card.cog:hover { border-color: var(--cog); }
+.concept-card.learn:hover { border-color: var(--learn); }
+.concept-card.soc:hover { border-color: var(--soc); }
+
+.concept-emoji { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+.concept-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.concept-card.bio .concept-name { color: var(--bio); }
+.concept-card.cog .concept-name { color: var(--cog); }
+.concept-card.learn .concept-name { color: var(--learn); }
+.concept-card.soc .concept-name { color: var(--soc); }
+.concept-def { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+/* ── STUDY DETAIL MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  max-width: 640px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.3s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  background: var(--surface2); border: none; color: var(--muted);
+  width: 2rem; height: 2rem; border-radius: 50%;
+  font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: var(--surface); color: var(--text); }
+.modal-badge {
+  display: inline-block;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1rem;
+}
+.modal h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem; font-weight: 800; margin-bottom: 0.3rem;
+}
+.modal-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.modal-section { margin-bottom: 1.3rem; }
+.modal-section h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.modal-section h3::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.modal-section p { font-size: 0.9rem; color: #c0c0d8; line-height: 1.75; }
+.modal-section ul { padding-left: 1.2rem; }
+.modal-section li { font-size: 0.88rem; color: #c0c0d8; margin-bottom: 0.35rem; line-height: 1.6; }
+.eval-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.eval-box { background: var(--surface); border-radius: 12px; padding: 1rem; }
+.eval-box h4 { font-size: 0.78rem; font-weight: 700; margin-bottom: 0.5rem; }
+.eval-str h4 { color: var(--bio); }
+.eval-weak h4 { color: var(--soc); }
+.eval-box ul { padding-left: 1rem; }
+.eval-box li { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.3rem; }
+
+/* ── QUIZ SECTION ── */
+#quiz { background: var(--bg2); }
+.quiz-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.quiz-progress { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.quiz-bar { height: 3px; background: var(--bg); border-radius: 2px; margin-bottom: 2rem; overflow: hidden; }
+.quiz-bar-fill { height: 100%; background: linear-gradient(90deg, var(--bio), var(--cog)); border-radius: 2px; transition: width 0.4s; }
+.quiz-q {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem; font-weight: 700; line-height: 1.4; margin-bottom: 1.8rem;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.5rem; }
+.quiz-opt {
+  background: var(--bg3); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 0.85rem 1.2rem;
+  font-size: 0.88rem; color: var(--text); cursor: pointer;
+  transition: all 0.2s; text-align: left;
+}
+.quiz-opt:hover { border-color: var(--cog); background: rgba(79,142,247,0.08); }
+.quiz-opt.correct { border-color: var(--bio); background: rgba(0,200,150,0.12); color: var(--bio); }
+.quiz-opt.wrong { border-color: var(--soc); background: rgba(255,92,92,0.12); color: var(--soc); }
+.quiz-opt:disabled { cursor: not-allowed; }
+.quiz-feedback { font-size: 0.85rem; min-height: 1.5rem; margin-bottom: 1rem; font-weight: 500; }
+.quiz-feedback.good { color: var(--bio); }
+.quiz-feedback.bad { color: var(--soc); }
+.quiz-btn {
+  background: var(--text); color: var(--bg);
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem;
+  padding: 0.75rem 1.8rem; border: none; border-radius: 999px; cursor: pointer;
+  transition: all 0.2s; display: none;
+}
+.quiz-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,255,255,0.1); }
+.quiz-score {
+  text-align: center; padding: 2rem 0;
+  display: none;
+}
+.quiz-score .score-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 4rem; font-weight: 800;
+  background: linear-gradient(90deg, var(--bio), var(--cog));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.quiz-score p { color: var(--muted); margin: 0.5rem 0 1.5rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+footer p { font-size: 0.8rem; color: var(--muted); }
+.footer-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+  background: linear-gradient(90deg, var(--bio), var(--cog), var(--learn), var(--soc));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 0.5rem; display: block;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.7s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+@media (max-width: 600px) {
+  .hero-stats { gap: 1.5rem; }
+  .nav-links { display: none; }
+  .eval-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">🧠 AICE Psychology</span>
+  <div class="nav-links">
+    <a href="#approaches">Approaches</a>
+    <a href="#studies">Studies</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-eyebrow fade-up">Cambridge AICE Psychology</span>
+  <h1 class="fade-up delay-1">
+    <span class="line1">Master Your</span>
+    <span class="line2">Psychology Exam</span>
+  </h1>
+  <p class="hero-sub fade-up delay-2">All 4 approaches, 12 key studies, core concepts, and a built-in quiz — everything you need, one place.</p>
+  <div class="hero-pills fade-up delay-3">
+    <span class="hero-pill hp-bio">🧬 Biological</span>
+    <span class="hero-pill hp-cog">💭 Cognitive</span>
+    <span class="hero-pill hp-learn">📚 Learning</span>
+    <span class="hero-pill hp-soc">👥 Social</span>
+  </div>
+  <a href="#approaches" class="hero-cta fade-up delay-4">Start Studying →</a>
+  <div class="hero-stats fade-up delay-5">
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Approaches</span></div>
+    <div class="stat"><span class="stat-num">12</span><span class="stat-label">Key Studies</span></div>
+    <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Key Terms</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-label">Quiz Questions</span></div>
+  </div>
+</div>
+
+<!-- APPROACHES -->
+<section id="approaches">
+  <div class="section-inner">
+    <p class="section-tag">The Four Approaches</p>
+    <h2 class="section-title">Where Does Behaviour Come From?</h2>
+    <p class="section-sub">Each approach offers a different lens on human behaviour — from brain biology to social pressure. Click any card to explore.</p>
+    <div class="approaches-grid">
+      <a class="approach-card ac-bio" href="#studies">
+        <span class="ac-icon">🧬</span>
+        <div class="ac-title">Biological Approach</div>
+        <div class="ac-tagline">Behaviour stems from the brain, hormones, and genetics.</div>
+        <div class="ac-studies">
+          <div class="ac-study">Holzel et al. (2011) — Meditation & Grey Matter</div>
+          <div class="ac-study">Dement & Kleitman (1957) — REM Sleep & Dreaming</div>
+          <div class="ac-study">Hassett et al. (2008) — Monkey Toy Preferences</div>
+        </div>
+      </a>
+      <a class="approach-card ac-cog" href="#studies">
+        <span class="ac-icon">💭</span>
+        <div class="ac-title">Cognitive Approach</div>
+        <div class="ac-tagline">Behaviour is shaped by how we think, perceive, and remember.</div>
+        <div class="ac-studies">
+          <div class="ac-study">Andrade (2010) — Doodling & Memory</div>
+          <div class="ac-study">Baron-Cohen et al. (2001) — Theory of Mind</div>
+          <div class="ac-study">Pozzulo et al. — Eyewitness Identification</div>
+        </div>
+      </a>
+      <a class="approach-card ac-learn" href="#studies">
+        <span class="ac-icon">📚</span>
+        <div class="ac-title">Learning Approach</div>
+        <div class="ac-tagline">Behaviour is acquired through conditioning and observation.</div>
+        <div class="ac-studies">
+          <div class="ac-study">Bandura et al. (1961) — Bobo Doll Study</div>
+          <div class="ac-study">Saavedra & Silverman (2002) — Button Phobia</div>
+          <div class="ac-study">Fagen et al. — Elephant SPR Training</div>
+        </div>
+      </a>
+      <a class="approach-card ac-soc" href="#studies">
+        <span class="ac-icon">👥</span>
+        <div class="ac-title">Social Approach</div>
+        <div class="ac-tagline">Behaviour is driven by other people and situational context.</div>
+        <div class="ac-studies">
+          <div class="ac-study">Milgram (1963) — Obedience to Authority</div>
+          <div class="ac-study">Piliavin et al. (1969) — Subway Samaritan</div>
+          <div class="ac-study">Perry et al. — Oxytocin & Personal Space</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIES -->
+<section id="studies" style="background: var(--bg2);">
+  <div class="section-inner">
+    <p class="section-tag">All 12 Key Studies</p>
+    <h2 class="section-title">Click a Study to Review It</h2>
+    <p class="section-sub">Aim, sample, procedure, findings, and evaluation — all in one place.</p>
+    <div class="studies-list">
+      <div class="study-row" onclick="openModal('holzel')">
+        <div class="study-num">01</div>
+        <div class="study-info">
+          <div class="study-name">Holzel et al. (2011)</div>
+          <div class="study-desc">Mindfulness meditation increases grey matter density in the hippocampus</div>
+        </div>
+        <span class="study-badge badge-bio">Biological</span>
+      </div>
+      <div class="study-row" onclick="openModal('dement')">
+        <div class="study-num">02</div>
+        <div class="study-info">
+          <div class="study-name">Dement & Kleitman (1957)</div>
+          <div class="study-desc">REM sleep is objectively linked to dreaming via EEG & EOG</div>
+        </div>
+        <span class="study-badge badge-bio">Biological</span>
+      </div>
+      <div class="study-row" onclick="openModal('hassett')">
+        <div class="study-num">03</div>
+        <div class="study-info">
+          <div class="study-name">Hassett et al. (2008)</div>
+          <div class="study-desc">Rhesus monkeys show sex-typed toy preferences without socialisation</div>
+        </div>
+        <span class="study-badge badge-bio">Biological</span>
+      </div>
+      <div class="study-row" onclick="openModal('andrade')">
+        <div class="study-num">04</div>
+        <div class="study-info">
+          <div class="study-name">Andrade (2010)</div>
+          <div class="study-desc">Doodling improves incidental memory recall by 29%</div>
+        </div>
+        <span class="study-badge badge-cog">Cognitive</span>
+      </div>
+      <div class="study-row" onclick="openModal('baroncohen')">
+        <div class="study-num">05</div>
+        <div class="study-info">
+          <div class="study-name">Baron-Cohen et al. (2001)</div>
+          <div class="study-desc">Adults with HFA/AS show impaired Theory of Mind on the Eyes Test</div>
+        </div>
+        <span class="study-badge badge-cog">Cognitive</span>
+      </div>
+      <div class="study-row" onclick="openModal('pozzulo')">
+        <div class="study-num">06</div>
+        <div class="study-info">
+          <div class="study-name">Pozzulo et al.</div>
+          <div class="study-desc">Children make more false positive errors in eyewitness line-ups due to social compliance</div>
+        </div>
+        <span class="study-badge badge-cog">Cognitive</span>
+      </div>
+      <div class="study-row" onclick="openModal('bandura')">
+        <div class="study-num">07</div>
+        <div class="study-info">
+          <div class="study-name">Bandura et al. (1961)</div>
+          <div class="study-desc">Children imitate aggressive behaviour observed in adult models — the Bobo Doll study</div>
+        </div>
+        <span class="study-badge badge-learn">Learning</span>
+      </div>
+      <div class="study-row" onclick="openModal('saavedra')">
+        <div class="study-num">08</div>
+        <div class="study-info">
+          <div class="study-name">Saavedra & Silverman (2002)</div>
+          <div class="study-desc">Button phobia treated via evaluative learning — disgust, not just fear</div>
+        </div>
+        <span class="study-badge badge-learn">Learning</span>
+      </div>
+      <div class="study-row" onclick="openModal('fagen')">
+        <div class="study-num">09</div>
+        <div class="study-info">
+          <div class="study-name">Fagen et al.</div>
+          <div class="study-desc">Elephants trained via secondary positive reinforcement to take TB tests voluntarily</div>
+        </div>
+        <span class="study-badge badge-learn">Learning</span>
+      </div>
+      <div class="study-row" onclick="openModal('milgram')">
+        <div class="study-num">10</div>
+        <div class="study-info">
+          <div class="study-name">Milgram (1963)</div>
+          <div class="study-desc">65% of ordinary men obeyed authority and administered maximum electric shocks</div>
+        </div>
+        <span class="study-badge badge-soc">Social</span>
+      </div>
+      <div class="study-row" onclick="openModal('piliavin')">
+        <div class="study-num">11</div>
+        <div class="study-info">
+          <div class="study-name">Piliavin, Rodin & Piliavin (1969)</div>
+          <div class="study-desc">Ill victims helped 95% of the time on NYC subway — challenges diffusion of responsibility</div>
+        </div>
+        <span class="study-badge badge-soc">Social</span>
+      </div>
+      <div class="study-row" onclick="openModal('perry')">
+        <div class="study-num">12</div>
+        <div class="study-info">
+          <div class="study-name">Perry et al.</div>
+          <div class="study-desc">Oxytocin has opposite effects on personal space in high vs low empathy individuals</div>
+        </div>
+        <span class="study-badge badge-soc">Social</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+<section id="concepts">
+  <div class="section-inner">
+    <p class="section-tag">Key Concepts</p>
+    <h2 class="section-title">Essential Vocabulary</h2>
+    <p class="section-sub">Master these terms to ace any exam question across all four approaches.</p>
+    <div class="concepts-grid">
+      <div class="concept-card bio"><span class="concept-emoji">🧠</span><div class="concept-name">Neuroplasticity</div><div class="concept-def">The brain's ability to physically change its structure in response to experience — even in adulthood.</div></div>
+      <div class="concept-card bio"><span class="concept-emoji">😴</span><div class="concept-name">REM Sleep</div><div class="concept-def">Rapid Eye Movement sleep — the stage where vivid dreaming occurs. Brain activity resembles wakefulness.</div></div>
+      <div class="concept-card bio"><span class="concept-emoji">🧬</span><div class="concept-name">Nature vs Nurture</div><div class="concept-def">The debate over whether behaviour is caused by biology (nature) or environment/learning (nurture).</div></div>
+      <div class="concept-card bio"><span class="concept-emoji">⚡</span><div class="concept-name">EEG</div><div class="concept-def">Electroencephalograph — measures electrical brain activity. Used to identify sleep stages in Dement & Kleitman.</div></div>
+      <div class="concept-card cog"><span class="concept-emoji">🤔</span><div class="concept-name">Theory of Mind</div><div class="concept-def">The ability to attribute independent mental states to others — understanding that people have different beliefs and feelings.</div></div>
+      <div class="concept-card cog"><span class="concept-emoji">❌</span><div class="concept-name">False Positive</div><div class="concept-def">Incorrectly identifying an innocent person as a criminal in a line-up. Dangerous in criminal justice contexts.</div></div>
+      <div class="concept-card cog"><span class="concept-emoji">🔄</span><div class="concept-name">Counterbalancing</div><div class="concept-def">Varying the order of conditions across participants to control for order effects like practice or fatigue.</div></div>
+      <div class="concept-card cog"><span class="concept-emoji">🎨</span><div class="concept-name">Ecological Validity</div><div class="concept-def">The extent to which findings reflect real-world behaviour. Lab studies often have lower ecological validity.</div></div>
+      <div class="concept-card learn"><span class="concept-emoji">🔗</span><div class="concept-name">Classical Conditioning</div><div class="concept-def">Learning by association — pairing a neutral stimulus with one that causes a natural response until the neutral stimulus alone triggers it.</div></div>
+      <div class="concept-card learn"><span class="concept-emoji">🎁</span><div class="concept-name">Operant Conditioning</div><div class="concept-def">Learning through consequences — reinforcement increases behaviour; punishment decreases it.</div></div>
+      <div class="concept-card learn"><span class="concept-emoji">👀</span><div class="concept-name">Social Learning Theory</div><div class="concept-def">Bandura's theory that learning occurs by observing and imitating models — especially when they are reinforced.</div></div>
+      <div class="concept-card learn"><span class="concept-emoji">🧩</span><div class="concept-name">Backward Chaining</div><div class="concept-def">Teaching the last step of a behaviour chain first, then progressively adding earlier steps — used in Fagen et al.</div></div>
+      <div class="concept-card soc"><span class="concept-emoji">🤖</span><div class="concept-name">Agentic State</div><div class="concept-def">Milgram's concept — viewing yourself as an agent of authority, surrendering personal moral responsibility.</div></div>
+      <div class="concept-card soc"><span class="concept-emoji">🌊</span><div class="concept-name">Diffusion of Responsibility</div><div class="concept-def">In a group, each person feels less responsible for helping because they assume someone else will act.</div></div>
+      <div class="concept-card soc"><span class="concept-emoji">💉</span><div class="concept-name">Oxytocin</div><div class="concept-def">The "love hormone" — influences bonding, trust, and social behaviour. Has differential effects based on empathy level.</div></div>
+      <div class="concept-card soc"><span class="concept-emoji">🕵️</span><div class="concept-name">Double-Blind Design</div><div class="concept-def">Neither participant nor experimenter knows which condition is being applied — controls both types of bias simultaneously.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-inner">
+    <p class="section-tag">Test Yourself</p>
+    <h2 class="section-title">Quick Quiz</h2>
+    <p class="section-sub">10 questions covering all four approaches. How well do you know your studies?</p>
+    <div class="quiz-box">
+      <div id="quiz-main">
+        <div class="quiz-progress" id="quiz-progress">Question 1 of 10</div>
+        <div class="quiz-bar"><div class="quiz-bar-fill" id="quiz-bar" style="width:10%"></div></div>
+        <div class="quiz-q" id="quiz-q"></div>
+        <div class="quiz-options" id="quiz-opts"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="quiz-btn" id="quiz-next">Next Question →</button>
+      </div>
+      <div class="quiz-score" id="quiz-score">
+        <div class="score-num" id="score-num"></div>
+        <p id="score-msg"></p>
+        <button class="quiz-btn" style="display:inline-block" onclick="restartQuiz()">Try Again ↺</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">🧠 AICE Psychology Study Hub</span>
+  <p>Based on Cambridge AICE Psychology curriculum · Biological · Cognitive · Learning · Social</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ── STUDY DATA ──
+const studies = {
+  holzel: {
+    badge: 'Biological', badgeClass: 'badge-bio',
+    title: 'Holzel et al. (2011)',
+    sub: 'Mindfulness-Based Stress Reduction & Brain Grey Matter',
+    aim: 'To investigate whether an 8-week MBSR programme produces measurable changes in grey matter density in the hippocampus and right anterior insula.',
+    sample: 'N=33 (16 experimental, 17 control). Experimental: mostly female, mean age 38, volunteer sample from MBSR courses. Control: waitlist group, not randomly allocated.',
+    procedure: '8-week MBSR programme with 45-min daily homework. MRI brain scans taken before and after (2 months apart for controls). FFMQ self-report questionnaire. Voxel-Based Morphometry (VBM) used to measure grey matter density.',
+    findings: 'Significant increases in grey matter density in the hippocampus and right anterior insula in the MBSR group. No changes in the control group. Demonstrates adult neuroplasticity.',
+    strengths: ['Objective MRI measurement — high internal validity', 'Waitlist control group controls for passage of time', 'Longitudinal design tracks changes within individuals'],
+    weaknesses: ['Small sample (N=16) — low statistical power', 'Volunteer/self-selecting sample — demand characteristics possible', 'No random allocation — pre-existing group differences possible']
+  },
+  dement: {
+    badge: 'Biological', badgeClass: 'badge-bio',
+    title: 'Dement & Kleitman (1957)',
+    sub: 'REM Sleep & Dreaming',
+    aim: 'To determine the relationship between REM sleep and dreaming — including whether dream duration correlates with REM duration and whether eye movements relate to dream content.',
+    sample: 'N=9 (7 male, 2 female). Opportunity sample. Small and androcentric. 5 studied intensively; 4 used to confirm findings.',
+    procedure: 'Participants slept in a lab. EEG recorded brain waves; EOG tracked eye movements. Woken by doorbell during REM or NREM at 5 or 15 minutes into REM. Described dreams into a recorder. No caffeine or alcohol on test nights.',
+    findings: 'H1: Dreams recalled 80% from REM vs ~7% from NREM. H2: Dream duration correlated with REM duration. H3: Eye movement direction matched dream content (e.g. vertical = climbing stairs).',
+    strengths: ['Objective EEG/EOG data — high internal validity', 'Repeated measures design controls individual differences', 'Multiple participants across multiple nights — reliable'],
+    weaknesses: ['Very small sample (N=9) — cannot generalise', 'Lab setting — artificial sleep environment (first-night effect)', 'Mostly male — androcentric bias', 'Self-report dream content is subjective']
+  },
+  hassett: {
+    badge: 'Biological', badgeClass: 'badge-bio',
+    title: 'Hassett et al. (2008)',
+    sub: 'Sex Differences in Toy Preference in Rhesus Monkeys',
+    aim: 'To investigate whether sex differences in toy preference seen in human children also exist in non-human primates — suggesting a biological rather than purely social basis.',
+    sample: 'N=34 rhesus macaques (11 male, 23 female). Opportunity sample from a captive colony. Unequal sex ratio. Non-human.',
+    procedure: 'Wheeled/mechanical toys vs plush/soft toys presented to monkeys in naturalistic group settings. Contact time with each toy recorded via behavioural observation. Independent measures design.',
+    findings: 'Male monkeys spent more time with wheeled toys; females with plush toys — mirroring human sex differences. Since monkeys were not socialised, this suggests a biological/hormonal basis (prenatal androgen exposure).',
+    strengths: ['No socialisation confound — strong support for biological cause', 'Naturalistic group settings — high ecological validity', 'Cross-species replication strengthens biological explanation'],
+    weaknesses: ['Monkeys ≠ humans — cannot fully generalise', 'Unequal sex ratio may skew comparisons', 'Observer bias risk when coding toy contact time', 'All female sample lacks male representation']
+  },
+  andrade: {
+    badge: 'Cognitive', badgeClass: 'badge-cog',
+    title: 'Andrade (2010)',
+    sub: 'Doodling & Memory',
+    aim: 'To investigate whether doodling while listening to a monotonous phone call affects incidental memory recall.',
+    sample: 'N=40 adults from a psychological research panel. Randomly allocated to doodling (N=20) or non-doodling (N=20) groups.',
+    procedure: 'Participants listened to a 2.5-minute boring phone call. Doodling group shaded shapes on a printed sheet; non-doodling group just listened. Surprise incidental memory test: recall names of people and places.',
+    findings: 'Doodlers recalled 29% more information than non-doodlers. Suggests doodling prevents mind-wandering without consuming cognitive capacity needed for the primary task.',
+    strengths: ['Random allocation controls individual differences', 'Standardised doodling task — consistent across participants', 'Incidental memory test mimics real-life memory more closely'],
+    weaknesses: ['Low ecological validity — boring phone call in a lab is artificial', 'Demand characteristics — doodlers may guess the hypothesis', 'Small sample (N=40)', 'Standardised shading may not reflect natural doodling']
+  },
+  baroncohen: {
+    badge: 'Cognitive', badgeClass: 'badge-cog',
+    title: 'Baron-Cohen et al. (2001)',
+    sub: 'Theory of Mind — Reading the Mind in the Eyes Test',
+    aim: 'To test whether adults with HFA/Asperger\'s score lower on the Eyes Test; whether AQ inversely correlates with Eyes Test scores; and whether females outperform males.',
+    sample: '4 groups: Group 1 — HFA/AS (N=15, all male, self-selected via NAS magazine); Group 2 — General public (N=122); Group 3 — Cambridge students (N=103); Group 4 — IQ-matched general population (N=14).',
+    procedure: '36 photos of eye regions — choose 1 of 4 mental state words. Glossary provided. Groups 1/3/4 completed AQ questionnaire. Group 1 also completed gender recognition control task. Groups 1 & 4 IQ-matched.',
+    findings: 'Group 1 scored significantly lower than all other groups. Higher AQ = lower Eyes Test score (inverse correlation). No link between IQ and Eyes Test. Females scored higher than males across groups.',
+    strengths: ['IQ-matched Group 4 controls for general intelligence', 'Gender recognition control task rules out basic face perception as the issue', 'Standardised Eyes Test — widely validated'],
+    weaknesses: ['All males in Group 1 — can\'t separate gender from autism effects', 'Eyes-only stimulus — low ecological validity for real social interaction', 'Self-selected HFA/AS group may be more socially aware than average']
+  },
+  pozzulo: {
+    badge: 'Cognitive', badgeClass: 'badge-cog',
+    title: 'Pozzulo et al.',
+    sub: 'Children\'s Eyewitness Identification & False Positive Responding',
+    aim: 'To investigate whether cognitive and/or social factors explain why children make more false positive identifications than adults in target-absent line-ups.',
+    sample: 'Children (N=59, aged 4-7, from 3 private schools in Ontario). Adults (N=53, aged 17-30, university students). Opportunity sample. WEIRD bias.',
+    procedure: 'Mixed design. Participants watched 6-second video clips of human or cartoon targets. Shown photo arrays of 5 (target present or absent). Children pointed to image or black silhouette (not present). Adults used written sheets.',
+    findings: 'Children made significantly more false positive errors than adults in target-absent line-ups. Even in cartoon condition (lower cognitive demand), children still made more errors — implicating social factors (compliance) over purely cognitive difficulty.',
+    strengths: ['Mixed design allows both within- and between-group comparisons', 'Cartoon vs human condition cleverly isolates cognitive demand', 'Standardised procedure — high reliability'],
+    weaknesses: ['Lab setting — low ecological validity; no emotional stakes', 'Private schools only — SES bias', 'WEIRD sample — limited cross-cultural generalisability', '6-second exposure is brief compared to real eyewitness events']
+  },
+  bandura: {
+    badge: 'Learning', badgeClass: 'badge-learn',
+    title: 'Bandura et al. (1961)',
+    sub: 'Observational Learning & Aggression — The Bobo Doll Study',
+    aim: 'To demonstrate that children imitate observed aggressive behaviour. Four hypotheses: (1) observed aggression will be imitated; (2) non-aggressive behaviour won\'t; (3) children copy same-sex models more; (4) boys will be more aggressive.',
+    sample: 'N=72 (36 boys, 36 girls), aged 37-69 months. Stanford University nursery. Matched for pre-existing aggression levels before group assignment. Opportunity/quota sample.',
+    procedure: '3-room procedure. Room 1: watch model (aggressive/non-aggressive/no model). Room 2: mild frustration (nice toys taken away). Room 3: 20 minutes alone with aggressive and non-aggressive toys, observed through one-way mirror. Coded every 5 seconds. Inter-rater reliability r=0.9+.',
+    findings: 'All 4 hypotheses supported. Aggressive model group showed far more aggression. Boys showed more physical aggression; girls more verbal. Novel aggressive acts emerged (gun play) — demonstrating generalised imitation.',
+    strengths: ['High inter-rater reliability (r=0.9+)', 'Matched pairs design controls baseline aggression', 'Standardised aggressive script reduces experimenter variability'],
+    weaknesses: ['Low ecological validity — Bobo dolls designed to be hit', 'Children cannot give full informed consent', 'Stanford nursery sample — limited generalisability', 'Demand characteristics — children may guess expected behaviour']
+  },
+  saavedra: {
+    badge: 'Learning', badgeClass: 'badge-learn',
+    title: 'Saavedra & Silverman (2002)',
+    sub: 'Button Phobia — Evaluative Learning & Treatment',
+    aim: 'To investigate the causes of button phobia in a child and to treat it using evaluative conditioning techniques targeting both disgust and fear.',
+    sample: 'N=1 — 9-year-old Hispanic American boy. Clinical case study. Diagnosed using DSM-IV criteria. Informed consent from child and mother. Phobia onset age 5 (art class incident).',
+    procedure: 'Assessment via Child-Parent Anxiety Interview and 0-8 Feelings Thermometer. Phase 1 (4 sessions): in vivo exposure with mother\'s positive reinforcement. Phase 2 (7 sessions): imaginal exposure + cognitive restructuring targeting disgust cognitions. Follow-up at 6 and 12 months.',
+    findings: 'Phase 1 increased distress (unusual — revealed disgust-based phobia). Phase 2 reduced distress from 8 → 3. At 12-month follow-up, no longer met DSM-IV phobia criteria. Could wear buttons on school uniform.',
+    strengths: ['Rich qualitative and quantitative data', 'Long-term follow-up (6 and 12 months) demonstrates durability', 'Ethical rigour — informed consent from both child and mother'],
+    weaknesses: ['N=1 — cannot generalise findings at all', 'Subjective feelings thermometer — demand characteristics possible', 'No control group — cannot rule out natural remission', 'Single ethnicity — limited cross-cultural generalisability']
+  },
+  fagen: {
+    badge: 'Learning', badgeClass: 'badge-learn',
+    title: 'Fagen et al.',
+    sub: 'Secondary Positive Reinforcement Training in Elephants (Nepal)',
+    aim: 'To determine the effectiveness of SPR training in teaching captive elephants to voluntarily participate in a trunk wash procedure for tuberculosis testing.',
+    sample: 'N=5 female elephants at a stable in Nepal. Subjects 1-4: juveniles aged 5-7. Subject 5: adult female ~50 years old. Selected for docility and no prior SPR training. Purposive non-human sample.',
+    procedure: 'Whistle (secondary reinforcer) paired with chopped bananas (primary reinforcer). 4 techniques: understanding reinforcers, capture, lure, shaping. 5-behaviour chain for trunk wash trained using backward chaining. Verbal cues: monosyllabic meaningless words in English and Nepali.',
+    findings: 'All 5 elephants successfully learned the trunk wash. Even the 50-year-old adult learned. Juveniles learned faster. Elephants appeared calm and willing — contrast to punishment-based training.',
+    strengths: ['Real-world application — directly solves TB testing problem', 'Field setting — more naturalistic than a lab', 'Includes elderly subject — demonstrates cross-age effectiveness', 'Ethical — uses positive reinforcement instead of punishment'],
+    weaknesses: ['All female — doesn\'t represent male elephants', 'Small sample (N=5)', 'Non-human — cannot directly generalise to humans', 'Observer bias risk — researchers coded their own training success']
+  },
+  milgram: {
+    badge: 'Social', badgeClass: 'badge-soc',
+    title: 'Milgram (1963)',
+    sub: 'Obedience to Authority',
+    aim: 'To test whether ordinary US citizens would obey an authority figure\'s commands to administer dangerous electric shocks to another person.',
+    sample: 'N=40 men only. Age 20-50. From New Haven, Connecticut. Wide occupational range. Self-selecting volunteer sample — responded to newspaper ad for a "learning and memory study." Paid $4.50.',
+    procedure: 'Rigged lottery: participant always "teacher," confederate always "learner." Teacher gives shocks increasing by 15V (15-450V) for wrong answers. Learner gives scripted responses. 4 standardised prods if teacher hesitates. Observed via one-way mirror. Full debrief after.',
+    findings: '100% of participants went to 300V. 65% (26/40) went to maximum 450V. Many showed extreme distress — sweating, trembling, 3 had seizures. Introduced the concept of the agentic state.',
+    strengths: ['Wide occupational range — diverse male sample', 'High experimental control — standardised prods and scripted responses', 'Hugely influential — transformed understanding of obedience and atrocities'],
+    weaknesses: ['All male — androcentric; cannot generalise to women', 'Severe deception — no informed consent; shocks were fake', 'Psychological harm — visible distress; 3 seizures', 'Right to withdraw undermined by experimenter prods', 'Ecological validity questioned — unusual lab scenario']
+  },
+  piliavin: {
+    badge: 'Social', badgeClass: 'badge-soc',
+    title: 'Piliavin, Rodin & Piliavin (1969)',
+    sub: 'Bystander Behaviour — The Subway Samaritan',
+    aim: 'To investigate bystander behaviour in a naturalistic setting — examining how victim responsibility, race, modelling, and group size affect helping.',
+    sample: '~4,450 unsolicited NYC subway passengers across 103 trials. ~45% Black, 55% White. Opportunity sample — no informed consent. Trials run 11am-3pm for ~10 weeks.',
+    procedure: 'Field experiment on 7.5-min subway journey. Victim collapsed 70s in — either carrying a cane (ill) or smelling of alcohol (drunk). Confederate helper intervened at 70s or 150s. 2 female observers recorded: whether helped, time to help, race of helper, number of helpers.',
+    findings: 'Cane victim: helped 95% of the time spontaneously. Drunk victim: helped only 50%. No evidence of diffusion of responsibility — larger groups sometimes helped more. Model at 70s more effective than 150s.',
+    strengths: ['Very high ecological validity — real setting, real behaviour', 'Enormous diverse sample (~4,450)', 'Challenges bystander effect in naturalistic settings'],
+    weaknesses: ['No informed consent — major ethical breach', 'No protection from distress — no debrief possible', 'Cannot control all variables in a real setting', 'Urban NYC sample — limited cross-cultural generalisability']
+  },
+  perry: {
+    badge: 'Social', badgeClass: 'badge-soc',
+    title: 'Perry et al.',
+    sub: 'Oxytocin, Empathy & Personal Space Preference',
+    aim: 'To test the differential effect of oxytocin on personal space preference in individuals with high vs low empathy.',
+    sample: '54 male undergraduates at University of Haifa; 14 excluded (middle IRI scores); 40 analysed (20 high empathy IRI≥40; 20 low empathy IRI≤33). All male; ages 19-32. Opportunity/volunteer sample.',
+    procedure: 'Mixed design. Double-blind. Counterbalanced sessions 1 week apart. OT or placebo nasal spray; 45-min wait. CID task: stick figure approaches on screen, participant presses spacebar when too close. 4 figure types: stranger, authority, friend, ball. 96 trials per session.',
+    findings: 'High empathy + OT: preferred closer distances. Low empathy + OT: preferred greater distances. Placebo: no significant difference between groups. Ball condition: no effect — confirms socially specific effect of OT.',
+    strengths: ['Double-blind controls both participant and experimenter bias', 'Counterbalancing controls order effects', 'Neutral ball control confirms social specificity of the OT effect', 'Mixed design allows multiple comparisons efficiently'],
+    weaknesses: ['All male — OT affects sexes differently; cannot generalise to women', 'Computer animation has low ecological validity', '14 participants excluded — artificial high/low dichotomy', 'WEIRD sample — Israeli male undergraduates only', 'Self-report IRI may not reflect true empathy']
+  }
+};
+
+function openModal(id) {
+  const s = studies[id];
+  const badgeColors = { 'badge-bio': 'rgba(0,200,150,0.15)', 'badge-cog': 'rgba(79,142,247,0.15)', 'badge-learn': 'rgba(180,92,244,0.15)', 'badge-soc': 'rgba(255,92,92,0.15)' };
+  const textColors = { 'badge-bio': '#00c896', 'badge-cog': '#4f8ef7', 'badge-learn': '#b45cf4', 'badge-soc': '#ff5c5c' };
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-badge ${s.badgeClass}" style="background:${badgeColors[s.badgeClass]};color:${textColors[s.badgeClass]}">${s.badge}</div>
+    <h2>${s.title}</h2>
+    <div class="modal-sub">${s.sub}</div>
+    <div class="modal-section"><h3>Aim</h3><p>${s.aim}</p></div>
+    <div class="modal-section"><h3>Sample</h3><p>${s.sample}</p></div>
+    <div class="modal-section"><h3>Procedure</h3><p>${s.procedure}</p></div>
+    <div class="modal-section"><h3>Findings</h3><p>${s.findings}</p></div>
+    <div class="modal-section"><h3>Evaluation</h3>
+      <div class="eval-row">
+        <div class="eval-box eval-str"><h4>✓ Strengths</h4><ul>${s.strengths.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="eval-box eval-weak"><h4>✗ Weaknesses</h4><ul>${s.weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>
+    </div>`;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBg(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── QUIZ ──
+const questions = [
+  { q: "In Holzel et al. (2011), which brain region showed increased grey matter density after the MBSR programme?", opts: ["Prefrontal cortex", "Amygdala", "Hippocampus", "Cerebellum"], ans: 2 },
+  { q: "Dement & Kleitman (1957) found that dream recall was reported approximately what percentage of the time when participants were woken from REM sleep?", opts: ["40%", "60%", "80%", "100%"], ans: 2 },
+  { q: "What is the key conclusion of Bandura et al.'s (1961) Bobo Doll study?", opts: ["Aggression is entirely genetic", "Children imitate observed aggressive behaviour", "Punishment reduces aggression", "Girls are more aggressive than boys"], ans: 1 },
+  { q: "In Milgram (1963), what percentage of participants administered the maximum 450V shock?", opts: ["25%", "45%", "65%", "85%"], ans: 2 },
+  { q: "Pozzulo et al. found that even when cartoon faces replaced human ones (reducing cognitive demand), children still made more false positives. What does this suggest?", opts: ["Children have worse eyesight", "Social compliance is a major factor", "Cognitive difficulty is the only cause", "Adults are also unreliable eyewitnesses"], ans: 1 },
+  { q: "In Saavedra & Silverman (2002), Phase 1 exposure therapy unexpectedly INCREASED the boy's distress. What did this reveal about the nature of his phobia?", opts: ["The treatment was wrong entirely", "It was disgust-based, not fear-based", "The boy was faking his symptoms", "In vivo therapy never works"], ans: 1 },
+  { q: "Baron-Cohen et al. (2001) matched Groups 1 and 4 on IQ. Why was this important?", opts: ["To make the groups equal in size", "To ensure both groups could understand the task", "To isolate social intelligence from general intelligence", "To control for age differences"], ans: 2 },
+  { q: "In Piliavin et al. (1969), the ill (cane) victim was helped approximately what percentage of the time?", opts: ["50%", "65%", "80%", "95%"], ans: 3 },
+  { q: "What is Milgram's concept of the 'agentic state'?", opts: ["Acting according to your own values and conscience", "Seeing yourself as an agent of authority, surrendering personal responsibility", "A state of heightened aggression", "Refusing to comply with authority figures"], ans: 1 },
+  { q: "In Fagen et al.'s elephant training study, what training technique involves teaching the LAST step of a behaviour chain first?", opts: ["Forward chaining", "Shaping", "Backward chaining", "Classical conditioning"], ans: 2 }
+];
+
+let current = 0, score = 0, answered = false;
+
+function loadQ() {
+  answered = false;
+  const q = questions[current];
+  document.getElementById('quiz-progress').textContent = `Question ${current+1} of ${questions.length}`;
+  document.getElementById('quiz-bar').style.width = `${((current+1)/questions.length)*100}%`;
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-next').style.display = 'none';
+  const optsEl = document.getElementById('quiz-opts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i, btn);
+    optsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const allBtns = document.querySelectorAll('.quiz-opt');
+  allBtns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('quiz-feedback');
+  if (i === q.ans) {
+    btn.classList.add('correct');
+    fb.textContent = '✓ Correct!';
+    fb.className = 'quiz-feedback good';
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.ans].classList.add('correct');
+    fb.textContent = `✗ Not quite — the answer was: "${q.opts[q.ans]}"`;
+    fb.className = 'quiz-feedback bad';
+  }
+  const nextBtn = document.getElementById('quiz-next');
+  nextBtn.style.display = 'inline-block';
+  nextBtn.textContent = current < questions.length - 1 ? 'Next Question →' : 'See My Score →';
+}
+
+document.getElementById('quiz-next').onclick = () => {
+  current++;
+  if (current < questions.length) { loadQ(); }
+  else { showScore(); }
+};
+
+function showScore() {
+  document.getElementById('quiz-main').style.display = 'none';
+  const scoreEl = document.getElementById('quiz-score');
+  scoreEl.style.display = 'block';
+  document.getElementById('score-num').textContent = `${score}/${questions.length}`;
+  const msgs = ['Keep studying! You\'ve got this. 💪', 'Good start! Review the weaknesses. 📖', 'Solid effort! Nearly there. 🎯', 'Great work! Almost perfect! 🌟', 'Perfect score! Exam ready! 🏆'];
+  const idx = Math.min(Math.floor(score/2), 4);
+  document.getElementById('score-msg').textContent = msgs[idx];
+}
+
+function restartQuiz() {
+  current = 0; score = 0;
+  document.getElementById('quiz-main').style.display = 'block';
+  document.getElementById('quiz-score').style.display = 'none';
+  loadQ();
+}
+
+loadQ();
+</script>
+</body>
+</html>
